@@ -922,20 +922,14 @@ button {
   transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 .port-list-item {
-  transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-.port-list-item:hover .port-hover-text,
-.port-list-item:focus .port-hover-text {
-  transform: translateY(0);
-}
-
-.port-list-item:hover,
-.port-list-item:focus {
-  cursor: pointer;
   box-shadow:
     0 2px 1px 0 rgba(46, 47, 66, 0.08),
     0 1px 1px 0 rgba(46, 47, 66, 0.16),
     0 1px 6px 0 rgba(46, 47, 66, 0.08);
+}
+.port-list-item:hover .port-hover-text,
+.port-list-item:focus .port-hover-text {
+  transform: translateY(0);
 }
 
 @media screen and (min-width: 768px) {
@@ -953,6 +947,17 @@ button {
 @media screen and (min-width: 1158px) {
   .port-list-item {
     flex-basis: calc((100% - 48px) / 3);
+    box-shadow: none;
+    transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .port-list-item:hover,
+  .port-list-item:focus {
+    cursor: pointer;
+    box-shadow:
+      0 2px 1px 0 rgba(46, 47, 66, 0.08),
+      0 1px 1px 0 rgba(46, 47, 66, 0.16),
+      0 1px 6px 0 rgba(46, 47, 66, 0.08);
   }
 
   .port-list {
@@ -1114,7 +1119,7 @@ button {
   }
 
   .footer-block-items {
-    padding-left: 108px;
+    padding-inline: 108px;
     flex-direction: row;
     flex-wrap: wrap;
     gap: 72px 24px;
@@ -1140,9 +1145,7 @@ button {
     padding: 0 15px;
     gap: 0;
   }
-  .footer-form-input {
-    width: 288px;
-  }
+
   .footer-form-container {
     margin-left: auto;
   }
